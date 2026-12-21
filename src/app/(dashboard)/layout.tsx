@@ -1,0 +1,84 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { useRouter, usePathname } from 'next/navigation';
+import { auth } from '@/lib/auth';
+import { Sidebar } from '@/components/Sidebar';
+import { Header } from '@/components/Header';
+
+const PAGE_TITLES: Record<string, string> = {
+  '/dashboard': 'Dashboard Overview',
+  '/users': 'User Management',
+  '/businesses': 'Business Management',
+  '/reports': 'Reports Queue',
+  '/audit-logs': 'Audit Logs',
+  '/settings': 'System Settings',
+};
+
+function getTitle(pathname: string): string {
+  if (PAGE_TITLES[pathname]) return PAGE_TITLES[pathname];
+  if (pathname.startsWith('/admin/')) {
+    const mod = pathname.slice(7);
+    const labels: Record<string, string> = {
+      football: 'Football Management',
+      tourism: 'Tourism Management',
+      marketplace: 'Marketplace',
+      accommodation: 'Accommodation',
+      transport: 'Transport',
+      events: 'Events',
+      community: 'Community',
+      opportunities: 'Opportunities',
+      advertisements: 'Advertisements',
+      subscriptions: 'Subscriptions',
+      payments: 'Payments',
+      notifications: 'Notifications',
+      content: 'Content Management',
+      administration: 'Administration',
+    };
+    return labels[mod] ?? 'Admin';
+  }
+  return 'Admin';
+}
+
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (!auth.isAuthenticated()) {
+      router.replace('/login');
+      return;
+    }
+    const user = auth.getUser();
+    const isAdmin = user?.roles?.some(
+      (r) => r.toLowerCase() === 'admin' || r.toLowerCase() === 'super_admin',
+    );
+    if (!isAdmin) {
+      auth.clear();
+      router.replace('/login');
+      return;
+    }
+    setReady(true);
+  }, [router]);
+
+  if (!ready) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-brand-primary" />
+      </div>
+    );
+  }
+
+  const title = getTitle(pathname);
+
+  return (
+    <div className="flex min-h-screen">
+      <Sidebar />
+      <div className="flex-1 flex flex-col">
+        <Header title={title} />
+        <main className="flex-1 p-6 overflow-auto">{children}</main>
+      </div>
+    </div>
+  );
+}

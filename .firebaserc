@@ -1,0 +1,14 @@
+{
+    "projects": {
+        "default": "afcon-hosting-1-a01ee"
+    },
+    "targets": {
+        "afcon-hosting-1-a01ee": {
+            "hosting": {
+                "admin": [
+                    "afcon-pamoja-admin"
+                ]
+            }
+        }
+    }
+}
