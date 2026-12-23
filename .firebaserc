@@ -1,12 +1,12 @@
 {
     "projects": {
-        "default": "afcon-hosting-1-a01ee"
+        "default": "mavo-africa-hosting"
     },
     "targets": {
-        "afcon-hosting-1-a01ee": {
+        "mavo-africa-hosting": {
             "hosting": {
                 "admin": [
-                    "afcon-pamoja-admin"
+                    "mavo-africa-admin"
                 ]
             }
         }

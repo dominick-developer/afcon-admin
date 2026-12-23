@@ -1,5 +1,5 @@
-const TOKEN_KEY = 'afcon_admin_token';
-const USER_KEY = 'afcon_admin_user';
+const TOKEN_KEY = 'mavo_admin_token';
+const USER_KEY = 'mavo_admin_user';
 
 export interface AdminUser {
   id: string;

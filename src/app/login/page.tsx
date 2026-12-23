@@ -51,7 +51,7 @@ export default function LoginPage() {
                         A
                     </div>
                     <h1 className="text-2xl font-black text-gray-900">
-                        AFCON PAMOJA Admin
+                        MAVO AFRICA Admin
                     </h1>
                     <p className="text-sm text-gray-500 mt-1">
                         Ingia kwenye dashboard ya usimamizi
@@ -77,7 +77,7 @@ export default function LoginPage() {
                             required
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            placeholder="admin@afconpamoja.com"
+                            placeholder="admin@MavoAfrica.com"
                             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-primary outline-none"
                         />
                     </div>
@@ -91,7 +91,7 @@ export default function LoginPage() {
                             required
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            placeholder="••••••••"
+                            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-primary outline-none"
                         />
                     </div>

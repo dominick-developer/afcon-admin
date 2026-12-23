@@ -7,26 +7,26 @@ import { usePathname } from 'next/navigation';
 // Real pages = custom (dashboard, users, businesses, reports, audit-logs, settings)
 // Generic pages = /admin/[module] (14 modules)
 const NAV_ITEMS: { label: string; href: string; icon: string }[] = [
-  { label: 'Overview',          href: '/dashboard',            icon: '📊' },
-  { label: 'User Management',   href: '/users',                icon: '👥' },
-  { label: 'Business Mgmt',     href: '/businesses',           icon: '🏢' },
-  { label: 'Football',          href: '/admin/football',       icon: '⚽' },
-  { label: 'Tourism',           href: '/admin/tourism',        icon: '🌍' },
-  { label: 'Marketplace',       href: '/admin/marketplace',    icon: '🛒' },
-  { label: 'Accommodation',     href: '/admin/accommodation',  icon: '🏨' },
-  { label: 'Transport',         href: '/admin/transport',      icon: '🚗' },
-  { label: 'Events',            href: '/admin/events',         icon: '🎉' },
-  { label: 'Community',         href: '/admin/community',      icon: '📣' },
-  { label: 'Opportunities',     href: '/admin/opportunities',  icon: '💼' },
-  { label: 'Advertisements',    href: '/admin/advertisements', icon: '📢' },
-  { label: 'Subscriptions',     href: '/admin/subscriptions',  icon: '💳' },
-  { label: 'Payments',          href: '/admin/payments',       icon: '💰' },
-  { label: 'Notifications',     href: '/admin/notifications',  icon: '🔔' },
-  { label: 'Content',           href: '/admin/content',        icon: '📝' },
-  { label: 'Reports',           href: '/reports',              icon: '🚩' },
-  { label: 'Audit Logs',        href: '/audit-logs',           icon: '📋' },
-  { label: 'Administration',    href: '/admin/administration', icon: '🛡️' },
-  { label: 'Settings',          href: '/settings',             icon: '⚙️' },
+  { label: 'Overview',          href: '/dashboard',            icon: 'ðŸ“Š' },
+  { label: 'User Management',   href: '/users',                icon: 'ðŸ‘¥' },
+  { label: 'Business Mgmt',     href: '/businesses',           icon: 'ðŸ¢' },
+  { label: 'Football',          href: '/admin/football',       icon: 'âš½' },
+  { label: 'Tourism',           href: '/admin/tourism',        icon: 'ðŸŒ' },
+  { label: 'Marketplace',       href: '/admin/marketplace',    icon: 'ðŸ›’' },
+  { label: 'Accommodation',     href: '/admin/accommodation',  icon: 'ðŸ¨' },
+  { label: 'Transport',         href: '/admin/transport',      icon: 'ðŸš—' },
+  { label: 'Events',            href: '/admin/events',         icon: 'ðŸŽ‰' },
+  { label: 'Community',         href: '/admin/community',      icon: 'ðŸ“£' },
+  { label: 'Opportunities',     href: '/admin/opportunities',  icon: 'ðŸ’¼' },
+  { label: 'Advertisements',    href: '/admin/advertisements', icon: 'ðŸ“¢' },
+  { label: 'Subscriptions',     href: '/admin/subscriptions',  icon: 'ðŸ’³' },
+  { label: 'Payments',          href: '/admin/payments',       icon: 'ðŸ’°' },
+  { label: 'Notifications',     href: '/admin/notifications',  icon: 'ðŸ””' },
+  { label: 'Content',           href: '/admin/content',        icon: 'ðŸ“' },
+  { label: 'Reports',           href: '/reports',              icon: 'ðŸš©' },
+  { label: 'Audit Logs',        href: '/audit-logs',           icon: 'ðŸ“‹' },
+  { label: 'Administration',    href: '/admin/administration', icon: 'ðŸ›¡ï¸' },
+  { label: 'Settings',          href: '/settings',             icon: 'âš™ï¸' },
 ];
 
 export function Sidebar() {
@@ -40,8 +40,8 @@ export function Sidebar() {
             <span className="font-bold">A</span>
           </div>
           <div>
-            <div className="font-bold text-sm">AFCON PAMOJA</div>
-            <div className="text-xs text-brand-accent">Admin 2027</div>
+            <div className="font-bold text-sm">MAVO AFRICA</div>
+            <div className="text-xs text-brand-accent">Admin 2026</div>
           </div>
         </div>
       </div>
@@ -67,7 +67,7 @@ export function Sidebar() {
       </nav>
 
       <div className="p-4 border-t border-white/10 text-xs text-white/50">
-        v0.1.0 · TANZATECH
+        v0.1.0 Â· TANZATECH
       </div>
     </aside>
   );
