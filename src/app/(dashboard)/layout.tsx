@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
@@ -6,13 +6,30 @@ import { auth } from '@/lib/auth';
 import { Sidebar } from '@/components/Sidebar';
 import { Header } from '@/components/Header';
 
+const ADMIN_ROLES = [
+  'admin',
+  'super_admin',
+  'country_admin',
+  'data_operator',
+  'data_verifier',
+  'football_editor',
+  'media_partner_editor',
+];
+
 const PAGE_TITLES: Record<string, string> = {
   '/dashboard': 'Dashboard Overview',
+  '/analytics': 'Analytics',
   '/users': 'User Management',
   '/businesses': 'Business Management',
   '/reports': 'Reports Queue',
   '/audit-logs': 'Audit Logs',
   '/settings': 'System Settings',
+  '/admin/news': 'News Management',
+  '/admin/partners': 'Media Partners',
+  '/admin/team-reps': 'Team Representatives',
+  '/admin/team-announcements': 'Team Announcements',
+  '/partner/my-articles': 'My Articles',
+  '/partner/submit': 'Submit Article',
 };
 
 function getTitle(pathname: string): string {
@@ -51,8 +68,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       return;
     }
     const user = auth.getUser();
-    const isAdmin = user?.roles?.some(
-      (r) => r.toLowerCase() === 'admin' || r.toLowerCase() === 'super_admin',
+    const isAdmin = user?.roles?.some((r) =>
+      ADMIN_ROLES.includes(r.toLowerCase()),
     );
     if (!isAdmin) {
       auth.clear();

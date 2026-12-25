@@ -95,3 +95,97 @@ export const adminOverviewApi = {
     error?: string;
   }>(`/admin/overview/${module}`),
 };
+export const footballAdminApi = {
+  teams: (params?: { search?: string; teamType?: string; verificationStatus?: string }) => {
+    const qs = new URLSearchParams();
+    if (params?.search) qs.set('search', params.search);
+    if (params?.teamType) qs.set('teamType', params.teamType);
+    if (params?.verificationStatus) qs.set('verificationStatus', params.verificationStatus);
+    return api.get<any[]>(`/admin/football/teams?${qs.toString()}`);
+  },
+  createTeam: (body: any) => api.post('/admin/football/teams', body),
+  updateTeam: (id: string, body: any) => api.patch(`/admin/football/teams/${id}`, body),
+  verifyTeam: (id: string, status: string, reason?: string) =>
+    api.patch(`/admin/football/teams/${id}/verify`, { status, reason }),
+
+  matches: (params?: { status?: string; dataStatus?: string; tournamentId?: string }) => {
+    const qs = new URLSearchParams();
+    if (params?.status) qs.set('status', params.status);
+    if (params?.dataStatus) qs.set('dataStatus', params.dataStatus);
+    if (params?.tournamentId) qs.set('tournamentId', params.tournamentId);
+    return api.get<any[]>(`/admin/football/matches?${qs.toString()}`);
+  },
+  createMatch: (body: any) => api.post('/admin/football/matches', body),
+  updateMatchMeta: (id: string, body: any) => api.patch(`/admin/football/matches/${id}/meta`, body),
+  submitScore: (id: string, body: any) => api.post(`/admin/football/matches/${id}/score`, body),
+  submitStatus: (id: string, body: any) => api.post(`/admin/football/matches/${id}/status`, body),
+  submitEvent: (id: string, body: any) => api.post(`/admin/football/matches/${id}/events`, body),
+
+  changeLogs: (status?: string) =>
+    api.get<any[]>(`/admin/football/change-logs${status ? `?status=${status}` : ''}`),
+  getChangeLog: (id: string) => api.get<any>(`/admin/football/change-logs/${id}`),
+  approveChangeLog: (id: string) => api.post(`/admin/football/change-logs/${id}/approve`),
+  rejectChangeLog: (id: string, reason: string) =>
+    api.post(`/admin/football/change-logs/${id}/reject`, { reason }),
+
+  dataSources: () => api.get<any[]>('/admin/football/data-sources'),
+  createDataSource: (body: any) => api.post('/admin/football/data-sources', body),
+  updateDataSource: (id: string, body: any) => api.patch(`/admin/football/data-sources/${id}`, body),
+};
+
+export const newsAdminApi = {
+  articles: (status?: string) =>
+    api.get<any[]>(`/admin/news${status ? `?status=${status}` : ''}`),
+  getArticle: (id: string) => api.get<any>(`/admin/news/${id}`),
+  createArticle: (body: any) => api.post('/admin/news', body),
+  approveArticle: (id: string) => api.post(`/admin/news/${id}/approve`),
+  rejectArticle: (id: string, reason: string) =>
+    api.post(`/admin/news/${id}/reject`, { reason }),
+  deleteArticle: (id: string) => api.delete(`/admin/news/${id}`),
+};
+
+export const partnersAdminApi = {
+  list: () => api.get<any[]>('/admin/partners'),
+  get: (id: string) => api.get<any>(`/admin/partners/${id}`),
+  create: (body: any) => api.post('/admin/partners', body),
+  update: (id: string, body: any) => api.patch(`/admin/partners/${id}`, body),
+  attachUser: (partnerId: string, userId: string) =>
+    api.post(`/admin/partners/${partnerId}/users/${userId}`),
+  detachUser: (userId: string) => api.delete(`/admin/partners/users/${userId}`),
+};
+export const teamRepAdminApi = {
+  applications: (status?: string) =>
+    api.get<any[]>(`/admin/team-representatives${status ? `?status=${status}` : ''}`),
+  approve: (id: string) => api.post(`/admin/team-representatives/${id}/approve`),
+  reject: (id: string, reason: string) =>
+    api.post(`/admin/team-representatives/${id}/reject`, { reason }),
+  suspend: (id: string) => api.post(`/admin/team-representatives/${id}/suspend`),
+};
+
+export const teamAnnouncementsAdminApi = {
+  list: (status?: string) =>
+    api.get<any[]>(`/admin/team-announcements${status ? `?status=${status}` : ''}`),
+  approve: (id: string) => api.post(`/admin/team-announcements/${id}/approve`),
+  reject: (id: string, reason: string) =>
+    api.post(`/admin/team-announcements/${id}/reject`, { reason }),
+};
+export const analyticsAdminApi = {
+  overview: () => api.get<any>('/admin/analytics/overview'),
+  topTeams: (limit = 10) => api.get<any[]>(`/admin/analytics/top-teams?limit=${limit}`),
+  userGrowth: (days = 30) => api.get<{ date: string; count: number }[]>(
+    `/admin/analytics/user-growth?days=${days}`,
+  ),
+};
+export const partnerNewsApi = {
+  submit: (body: {
+    title: string; summary?: string; body: string;
+    coverUrl?: string; category?: string; tags?: string[]; sourceUrl?: string;
+  }) => api.post<any>('/partner/news', body),
+  myArticles: () => api.get<any[]>('/partner/news'),
+  myArticle: (id: string) => api.get<any>(`/partner/news/${id}`),
+};
+
+export const adminUsersSearch = {
+  search: (query: string) =>
+    api.get<any>(`/admin/users?search=${encodeURIComponent(query)}&page=1`),
+};

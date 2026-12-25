@@ -1,14 +1,14 @@
-{
-    "projects": {
-        "default": "mavo-africa-hosting"
-    },
-    "targets": {
-        "mavo-africa-hosting": {
-            "hosting": {
-                "admin": [
-                    "mavo-africa-admin"
-                ]
-            }
-        }
+﻿{
+  "projects": {
+    "default": "mavo-africa1"
+  },
+  "targets": {
+    "mavo-africa1": {
+      "hosting": {
+        "admin": [
+          "mavo-africa-admin"
+        ]
+      }
     }
+  }
 }

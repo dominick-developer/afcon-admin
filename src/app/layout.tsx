@@ -1,8 +1,8 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'MAVO AFRICA â€” Admin',
+  title: 'MAVO AFRICA — Admin',
   description: 'Admin dashboard for MAVO AFRICA',
 };
 
