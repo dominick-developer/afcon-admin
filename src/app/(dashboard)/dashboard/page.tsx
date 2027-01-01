@@ -16,12 +16,12 @@ interface DashboardData {
 }
 
 function StatCard({
-  label, value, sub, color = 'brand-primary',
-}: { label: string; value: number | string; sub?: string; color?: string }) {
+  label, value, sub,
+}: { label: string; value: number | string; sub?: string }) {
   return (
-    <div className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+    <div className="dashboard-surface p-5">
       <div className="text-sm text-gray-500">{label}</div>
-      <div className={`text-3xl font-bold mt-1 text-${color}`}>{value}</div>
+      <div className="mt-1 text-3xl font-bold text-brand-primary">{value}</div>
       {sub && <div className="text-xs text-gray-400 mt-1">{sub}</div>}
     </div>
   );
@@ -94,14 +94,14 @@ export default function DashboardPage() {
       </div>
 
       {/* Revenue by currency (Section G — never mix currencies) */}
-      <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <div className="dashboard-surface p-5 sm:p-6">
         <h2 className="font-semibold mb-4">Revenue by Currency</h2>
         {data.revenueByCurrency.length === 0 ? (
           <p className="text-sm text-gray-500">Hakuna revenue bado.</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {data.revenueByCurrency.map((r) => (
-              <div key={r.currency} className="bg-gray-50 rounded-lg p-4">
+              <div key={r.currency} className="dashboard-surface bg-gray-50/70 p-4">
                 <div className="text-xs text-gray-500">{r.currency}</div>
                 <div className="text-2xl font-bold text-brand-primary mt-1">
                   {r.currency} {(Number(r.totalMinor) / 100).toLocaleString()}
@@ -118,7 +118,7 @@ export default function DashboardPage() {
       {/* Country comparison */}
       <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
         <h2 className="font-semibold mb-4">Country Comparison</h2>
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto"><table className="w-full min-w-[420px] text-sm">
           <thead className="text-gray-500 border-b">
             <tr>
               <th className="text-left py-2 font-medium">Country</th>
@@ -138,7 +138,7 @@ export default function DashboardPage() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </div>
   );
