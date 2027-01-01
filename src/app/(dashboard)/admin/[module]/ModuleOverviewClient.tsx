@@ -42,15 +42,26 @@ export default function ModuleOverviewClient({ module }: { module: string }) {
 
     useEffect(() => {
         if (!module) return;
+        let active = true;
         setLoading(true);
+        setError(null);
+        setData(null);
         adminOverviewApi
             .getOverview(module)
             .then((d) => {
+                if (!active) return;
                 if (d.error) setError(d.error);
                 else setData(d);
             })
-            .catch((e) => setError(e.message))
-            .finally(() => setLoading(false));
+            .catch((e) => {
+                if (active) setError(e instanceof Error ? e.message : 'Unable to load module data');
+            })
+            .finally(() => {
+                if (active) setLoading(false);
+            });
+        return () => {
+            active = false;
+        };
     }, [module]);
 
     const title = MODULE_TITLES[module] ?? module;
@@ -80,7 +91,7 @@ export default function ModuleOverviewClient({ module }: { module: string }) {
                 {data.stats.map((s, i) => (
                     <div
                         key={i}
-                        className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm"
+                        className="dashboard-surface p-5"
                     >
                         <div className="text-xs text-gray-500">{s.label}</div>
                         <div
@@ -92,8 +103,9 @@ export default function ModuleOverviewClient({ module }: { module: string }) {
                 ))}
             </div>
 
-            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-                <table className="w-full text-sm">
+            <div className="dashboard-surface overflow-hidden">
+                <div className="max-w-full overflow-x-auto">
+                <table className="min-w-[640px] w-full text-sm">
                     <thead className="bg-gray-50 border-b">
                         <tr>
                             {data.columns.map((c) => (
@@ -128,6 +140,7 @@ export default function ModuleOverviewClient({ module }: { module: string }) {
                         ))}
                     </tbody>
                 </table>
+                </div>
             </div>
 
             {data.items.length > 0 && (
