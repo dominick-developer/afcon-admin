@@ -23,11 +23,16 @@ export default function LoginPage() {
                 user: { id: string; email?: string; phone?: string; roles: string[] };
             }>('/auth/login', { email, password });
 
-            // Check kama ni admin
-            const isAdmin = res.user.roles.some(
-                (r) => r.toLowerCase() === 'admin' || r.toLowerCase() === 'super_admin',
-            );
-            if (!isAdmin) {
+            const roles = Array.isArray(res.user?.roles)
+                ? res.user.roles.map((role) => String(role).toLowerCase())
+                : [];
+            const adminRoles = [
+                'admin', 'super_admin', 'country_admin',
+                'data_operator', 'data_verifier', 'football_editor',
+            ];
+            const isAdmin = roles.some((role) => adminRoles.includes(role));
+            const isMediaPartner = roles.includes('media_partner_editor');
+            if (!isAdmin && !isMediaPartner) {
                 setError('Akaunti hii haina ruhusa ya admin.');
                 setLoading(false);
                 return;
@@ -35,7 +40,7 @@ export default function LoginPage() {
 
             auth.setToken(res.accessToken);
             auth.setUser(res.user);
-            router.replace('/dashboard');
+            router.replace(isMediaPartner && !isAdmin ? '/partner/my-articles' : '/dashboard');
         } catch (e: any) {
             setError(e.message ?? 'Login imeshindikana');
         } finally {
@@ -48,10 +53,10 @@ export default function LoginPage() {
             <div className="w-full max-w-md">
                 <div className="text-center mb-8">
                     <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary text-white text-2xl font-black mb-4">
-                        A
+                        MAVO
                     </div>
-                    <h1 className="text-2xl font-black text-gray-900">
-                        MAVO AFRICA Admin
+                    <h1 className="text-2xl font-black tracking-tight text-gray-900">
+                        Mavo Africa Admin
                     </h1>
                     <p className="text-sm text-gray-500 mt-1">
                         Ingia kwenye dashboard ya usimamizi
@@ -106,7 +111,10 @@ export default function LoginPage() {
                 </form>
 
                 <p className="text-center text-xs text-gray-400 mt-6">
-                    Admin access only. Kama huna akaunti ya admin, wasiliana na msimamizi.
+                    Access for authorised administrators and media partners.
+                </p>
+                <p className="text-center text-[11px] text-gray-400 mt-2">
+                    Owned and operated by MAVO AFRICA LIMITED
                 </p>
             </div>
         </div>
