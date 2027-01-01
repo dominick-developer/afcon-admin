@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
@@ -13,8 +13,9 @@ const ADMIN_ROLES = [
   'data_operator',
   'data_verifier',
   'football_editor',
-  'media_partner_editor',
 ];
+
+const MEDIA_PARTNER_ROLE = 'media_partner_editor';
 
 const PAGE_TITLES: Record<string, string> = {
   '/dashboard': 'Dashboard Overview',
@@ -35,7 +36,7 @@ const PAGE_TITLES: Record<string, string> = {
 function getTitle(pathname: string): string {
   if (PAGE_TITLES[pathname]) return PAGE_TITLES[pathname];
   if (pathname.startsWith('/admin/')) {
-    const mod = pathname.slice(7);
+    const mod = pathname.slice(7).split('/')[0];
     const labels: Record<string, string> = {
       football: 'Football Management',
       tourism: 'Tourism Management',
@@ -61,40 +62,52 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const router = useRouter();
   const pathname = usePathname();
   const [ready, setReady] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   useEffect(() => {
+    setReady(false);
     if (!auth.isAuthenticated()) {
       router.replace('/login');
       return;
     }
+
     const user = auth.getUser();
-    const isAdmin = user?.roles?.some((r) =>
-      ADMIN_ROLES.includes(r.toLowerCase()),
-    );
-    if (!isAdmin) {
-      auth.clear();
-      router.replace('/login');
+    const roles = Array.isArray(user?.roles)
+      ? user.roles.filter((role): role is string => typeof role === 'string')
+          .map((role) => role.toLowerCase())
+      : [];
+    const isAdmin = roles.some((role) => ADMIN_ROLES.includes(role));
+    const isMediaPartner = roles.includes(MEDIA_PARTNER_ROLE);
+    const isPartnerRoute = pathname.startsWith('/partner/');
+
+    if (!isAdmin && !(isMediaPartner && isPartnerRoute)) {
+      router.replace(isMediaPartner ? '/partner/my-articles' : '/login');
       return;
     }
+
     setReady(true);
-  }, [router]);
+  }, [router, pathname]);
+
+  useEffect(() => {
+    setMobileNavOpen(false);
+  }, [pathname]);
 
   if (!ready) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-brand-primary" />
+      <div className="flex min-h-screen items-center justify-center">
+        <div role="status" aria-label="Loading dashboard" className="h-10 w-10 animate-spin rounded-full border-2 border-gray-200 border-b-brand-primary" />
       </div>
     );
   }
 
-  const title = getTitle(pathname);
-
   return (
     <div className="flex min-h-screen">
-      <Sidebar />
-      <div className="flex-1 flex flex-col">
-        <Header title={title} />
-        <main className="flex-1 p-6 overflow-auto">{children}</main>
+      <Sidebar mobileOpen={mobileNavOpen} onClose={() => setMobileNavOpen(false)} />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <Header title={getTitle(pathname)} onMenuClick={() => setMobileNavOpen(true)} />
+        <main className="min-w-0 flex-1 overflow-x-hidden p-4 sm:p-6 lg:p-8">
+          <div className="mx-auto w-full max-w-[1600px]">{children}</div>
+        </main>
       </div>
     </div>
   );

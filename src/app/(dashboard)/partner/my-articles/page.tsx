@@ -68,7 +68,7 @@ export default function MyArticlesPage() {
                 </div>
             ) : (
                 <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-                    <table className="w-full text-sm">
+                    <div className="max-w-full overflow-x-auto"><table className="min-w-[640px] w-full text-sm">
                         <thead className="bg-gray-50 border-b">
                             <tr>
                                 <th className="text-left p-3 font-semibold">Title</th>
@@ -98,7 +98,7 @@ export default function MyArticlesPage() {
                                 </tr>
                             ))}
                         </tbody>
-                    </table>
+                    </table></div>
                 </div>
             )}
 

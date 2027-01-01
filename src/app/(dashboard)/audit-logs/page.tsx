@@ -19,7 +19,7 @@ export default function AuditLogsPage() {
   return (
     <div className="space-y-4">
       <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-        <table className="w-full text-sm">
+        <div className="max-w-full overflow-x-auto"><table className="min-w-[640px] w-full text-sm">
           <thead className="bg-gray-50 border-b">
             <tr>
               <th className="text-left px-4 py-3 font-medium text-gray-600">Time</th>
@@ -57,7 +57,7 @@ export default function AuditLogsPage() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
 
       <div className="flex justify-end gap-2">

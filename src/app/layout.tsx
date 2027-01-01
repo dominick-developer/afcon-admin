@@ -2,8 +2,8 @@
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'MAVO AFRICA — Admin',
-  description: 'Admin dashboard for MAVO AFRICA',
+  title: 'Mavo Africa | Admin',
+  description: 'Mavo Africa administration portal, owned and operated by MAVO AFRICA LIMITED.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
