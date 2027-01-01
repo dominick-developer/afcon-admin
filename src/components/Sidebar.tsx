@@ -85,11 +85,11 @@ export function Sidebar({ mobileOpen = false, onClose = () => undefined }: Sideb
         <div className="flex items-center justify-between border-b border-white/10 p-5">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-primary text-lg font-black shadow-lg shadow-black/10">
-              A
+              MAVO
             </div>
             <div>
-              <div className="text-sm font-extrabold tracking-[0.12em]">MAVO AFRICA</div>
-              <div className="mt-0.5 text-[11px] font-medium text-brand-accent">{userName} · Admin</div>
+              <div className="text-sm font-extrabold tracking-[0.12em]">Mavo Africa</div>
+              <div className="mt-0.5 text-[11px] font-medium text-brand-accent">{userName} portal</div>
             </div>
           </div>
           <button type="button" onClick={onClose} aria-label="Close menu" className="rounded-lg p-2 text-white/70 transition hover:bg-white/10 hover:text-white md:hidden">
@@ -120,8 +120,8 @@ export function Sidebar({ mobileOpen = false, onClose = () => undefined }: Sideb
         </nav>
 
         <div className="border-t border-white/10 p-4 text-[11px] text-white/45">
-          <div className="font-semibold tracking-wide text-white/70">TANZATECH</div>
-          <div className="mt-1">v0.1.0 · Administration</div>
+          <div className="font-semibold tracking-wide text-white/70">MAVO AFRICA LIMITED</div>
+          <div className="mt-1">Mavo Africa · Administration</div>
         </div>
       </aside>
     </>
