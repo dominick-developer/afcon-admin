@@ -13,8 +13,9 @@ const ADMIN_ROLES = [
   'data_operator',
   'data_verifier',
   'football_editor',
-  'media_partner_editor',
 ];
+
+const MEDIA_PARTNER_ROLE = 'media_partner_editor';
 
 const PAGE_TITLES: Record<string, string> = {
   '/dashboard': 'Dashboard Overview',
@@ -64,19 +65,28 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   useEffect(() => {
+    setReady(false);
     if (!auth.isAuthenticated()) {
       router.replace('/login');
       return;
     }
+
     const user = auth.getUser();
-    const isAdmin = user?.roles?.some((r) => ADMIN_ROLES.includes(r.toLowerCase()));
-    if (!isAdmin) {
-      auth.clear();
-      router.replace('/login');
+    const roles = Array.isArray(user?.roles)
+      ? user.roles.filter((role): role is string => typeof role === 'string')
+          .map((role) => role.toLowerCase())
+      : [];
+    const isAdmin = roles.some((role) => ADMIN_ROLES.includes(role));
+    const isMediaPartner = roles.includes(MEDIA_PARTNER_ROLE);
+    const isPartnerRoute = pathname.startsWith('/partner/');
+
+    if (!isAdmin && !(isMediaPartner && isPartnerRoute)) {
+      router.replace(isMediaPartner ? '/partner/my-articles' : '/login');
       return;
     }
+
     setReady(true);
-  }, [router]);
+  }, [router, pathname]);
 
   useEffect(() => {
     setMobileNavOpen(false);
