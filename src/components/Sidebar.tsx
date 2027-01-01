@@ -55,7 +55,9 @@ export function Sidebar({ mobileOpen = false, onClose = () => undefined }: Sideb
 
   useEffect(() => {
     const user = auth.getUser();
-    const roles = user?.roles?.map((r) => r.toLowerCase()) ?? [];
+    const roles = Array.isArray(user?.roles)
+      ? user.roles.filter((role): role is string => typeof role === 'string').map((role) => role.toLowerCase())
+      : [];
     const isAdmin = roles.some((r) => ADMIN_ROLES.includes(r));
     const isMediaPartner = roles.includes('media_partner_editor');
 
@@ -84,7 +86,7 @@ export function Sidebar({ mobileOpen = false, onClose = () => undefined }: Sideb
       >
         <div className="flex items-center justify-between border-b border-white/10 p-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-primary text-lg font-black shadow-lg shadow-black/10">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-primary text-[10px] font-black tracking-tight shadow-lg shadow-black/10">
               MAVO
             </div>
             <div>
