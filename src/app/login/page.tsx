@@ -52,7 +52,7 @@ export default function LoginPage() {
         <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
             <div className="w-full max-w-md">
                 <div className="text-center mb-8">
-                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary text-white text-2xl font-black mb-4">
+                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary text-white text-sm font-black tracking-tight mb-4">
                         MAVO
                     </div>
                     <h1 className="text-2xl font-black tracking-tight text-gray-900">
