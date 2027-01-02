@@ -77,10 +77,10 @@ export default function TeamsPage() {
     }
 
     return (
-        <div className="space-y-4">
+        <div className="min-h-full space-y-6 rounded-[28px] bg-gradient-to-br from-slate-50 via-white to-orange-50/60 p-4 sm:p-6">
             <div className="flex justify-between items-center">
-                <h1 className="text-2xl font-bold">Teams</h1>
-                <button onClick={() => openEdit(null)} className="bg-brand-primary text-white px-4 py-2 rounded-lg text-sm font-semibold">+ New Team</button>
+                <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">Teams</h1>
+                <button onClick={() => openEdit(null)} className="rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-5 py-3 text-base font-bold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-0.5 hover:shadow-xl">+ New Team</button>
             </div>
 
             <div className="flex gap-2">
@@ -89,9 +89,9 @@ export default function TeamsPage() {
                     placeholder="Search by name or code..."
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    className="border border-gray-200 rounded-lg px-3 py-2 text-sm flex-1"
+                    className="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-3 text-base shadow-sm outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
                 />
-                <select value={filter} onChange={(e) => setFilter(e.target.value)} className="border border-gray-200 rounded-lg px-3 py-2 text-sm">
+                <select value={filter} onChange={(e) => setFilter(e.target.value)} className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-base shadow-sm outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100">
                     <option value="all">All statuses</option>
                     <option value="verified">Verified</option>
                     <option value="pending">Pending</option>
@@ -100,15 +100,15 @@ export default function TeamsPage() {
             </div>
 
             {loading ? (
-                <div className="text-gray-500">Inapakia...</div>
+                <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-base font-medium text-slate-500 shadow-sm">Inapakia...</div>
             ) : error ? (
                 <div className="bg-red-50 text-red-700 p-4 rounded-lg text-sm">{error}</div>
             ) : teams.length === 0 ? (
                 <div className="text-gray-500 p-4 text-center">Hakuna timu.</div>
             ) : (
-                <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-                    <table className="w-full text-sm">
-                        <thead className="bg-gray-50 border-b">
+                <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-[0_16px_45px_rgba(15,23,42,0.07)]">
+                    <table className="w-full min-w-[760px] text-sm">
+                        <thead className="border-b border-slate-200 bg-slate-50/90 text-slate-600">
                             <tr>
                                 <th className="text-left p-3 font-semibold">Name</th>
                                 <th className="text-left p-3 font-semibold">Code</th>
@@ -121,7 +121,7 @@ export default function TeamsPage() {
                         </thead>
                         <tbody>
                             {teams.map((t: any) => (
-                                <tr key={t.id} className="border-b last:border-0">
+                                <tr key={t.id} className="border-b border-slate-100 transition-colors hover:bg-orange-50/40 last:border-0">
                                     <td className="p-3 font-medium">{t.name}</td>
                                     <td className="p-3 text-gray-500">{t.code ?? '—'}</td>
                                     <td className="p-3 text-gray-500">{t.teamType ?? '—'}</td>
