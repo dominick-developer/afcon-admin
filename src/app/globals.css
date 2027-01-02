@@ -77,3 +77,42 @@ button, input, select, textarea { font: inherit; }
   .min-h-screen > aside nav a > span:first-child { width: 34px; height: 34px; }
   header { min-height: 68px; padding-left: 14px; padding-right: 14px; }
 }
+
+/* Shared page-level component polish */
+main [class*="bg-white"][class*="rounded-xl"],
+main [class*="bg-white"][class*="rounded-2xl"] {
+  border-color: var(--mavo-border);
+  box-shadow: 0 8px 26px rgba(16, 35, 63, .045);
+}
+main h1, main h2, main h3 {
+  color: var(--mavo-ink);
+  letter-spacing: -.025em;
+}
+main table thead {
+  background: #f7f9fb;
+}
+main table th {
+  color: #748197;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+main table td {
+  border-color: #edf0f4;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+main input:not([type="checkbox"]):not([type="radio"]),
+main select,
+main textarea {
+  border-radius: 13px;
+  border-color: #e1e7ef;
+  background: #fff;
+}
+main input:focus,
+main select:focus,
+main textarea:focus {
+  border-color: var(--mavo-green);
+  outline: 3px solid rgba(7, 130, 79, .1);
+}
