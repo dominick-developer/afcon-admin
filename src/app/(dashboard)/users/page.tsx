@@ -59,20 +59,20 @@ export default function UsersPage() {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex gap-2 flex-wrap">
+    <div className="space-y-6">
+      <div className="flex flex-col gap-3 rounded-2xl border border-[#e7ebf1] bg-white p-4 shadow-[0_8px_28px_rgba(16,35,63,0.04)] sm:flex-row sm:flex-wrap">
         <input
           type="text"
           placeholder="Tafuta email au simu..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && (setPage(1), load())}
-          className="flex-1 min-w-[200px] px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-primary outline-none"
+          className="min-h-11 flex-1 min-w-[200px] rounded-xl border border-[#dfe5ee] bg-[#f8fafc] px-4 py-2.5 text-sm text-[#172b4d] outline-none transition placeholder:text-[#8a96a8] focus:border-brand-primary focus:bg-white focus:ring-4 focus:ring-brand-primary/10"
         />
         <select
           value={status}
           onChange={(e) => { setStatus(e.target.value); setPage(1); }}
-          className="px-4 py-2 border border-gray-300 rounded-lg"
+          className="min-h-11 rounded-xl border border-[#dfe5ee] bg-white px-4 py-2.5 text-sm text-[#34445c] outline-none focus:border-brand-primary focus:ring-4 focus:ring-brand-primary/10"
         >
           <option value="">Status zote</option>
           <option value="ACTIVE">Active</option>
@@ -82,7 +82,7 @@ export default function UsersPage() {
         </select>
         <button
           onClick={() => { setPage(1); load(); }}
-          className="px-4 py-2 bg-brand-primary text-white rounded-lg hover:bg-brand-dark"
+          className="min-h-11 rounded-xl bg-brand-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-md"
         >
           Tafuta
         </button>
@@ -94,9 +94,9 @@ export default function UsersPage() {
         </div>
       )}
 
-      <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-        <table className="w-full text-sm">
-          <thead className="bg-gray-50 border-b">
+      <div className="overflow-hidden rounded-2xl border border-[#e7ebf1] bg-white shadow-[0_8px_28px_rgba(16,35,63,0.045)]">
+        <div className="overflow-x-auto"><table className="w-full min-w-[720px] text-sm">
+          <thead className="border-b border-[#e8edf4] bg-[#f7f9fc]">
             <tr>
               <th className="text-left px-4 py-3 font-medium text-gray-600">User</th>
               <th className="text-left px-4 py-3 font-medium text-gray-600">Roles</th>
@@ -112,8 +112,8 @@ export default function UsersPage() {
               <tr><td colSpan={4} className="text-center py-8 text-gray-400">Hakuna users.</td></tr>
             )}
             {items.map((u) => (
-              <tr key={u.id} className="border-b last:border-0 hover:bg-gray-50">
-                <td className="px-4 py-3">
+              <tr key={u.id} className="border-b border-[#edf1f6] transition last:border-0 hover:bg-[#f8fafc]">
+                <td className="px-5 py-4">
                   <div className="font-medium">{u.fullName ?? '(no name)'}</div>
                   <div className="text-xs text-gray-500">{u.email ?? u.phone}</div>
                   {u.country && <div className="text-xs text-gray-400">{u.country}</div>}
@@ -132,7 +132,7 @@ export default function UsersPage() {
                     {u.status}
                   </span>
                 </td>
-                <td className="px-4 py-3 text-right">
+                <td className="px-5 py-4 text-right">
                   <select
                     value=""
                     onChange={(e) => e.target.value && updateStatus(u.id, e.target.value)}
@@ -147,13 +147,13 @@ export default function UsersPage() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
 
-      <div className="flex justify-between items-center text-sm text-gray-600">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#e7ebf1] bg-white px-4 py-3 text-sm text-[#64748b]">
         <div>Jumla: {total} users</div>
         <div className="flex gap-2">
-          <button disabled={page <= 1} onClick={() => setPage(p => p - 1)} className="px-3 py-1 border rounded disabled:opacity-50">← Prev</button>
+          <button disabled={page <= 1} onClick={() => setPage(p => p - 1)} className="rounded-lg border border-[#dfe5ee] px-3 py-2 font-medium transition hover:bg-[#f6f8fb] disabled:cursor-not-allowed disabled:opacity-40">← Prev</button>
           <span className="px-3 py-1">Ukurasa {page}</span>
           <button disabled={items.length < 20} onClick={() => setPage(p => p + 1)} className="px-3 py-1 border rounded disabled:opacity-50">Next →</button>
         </div>
