@@ -19,10 +19,10 @@ function StatCard({
   label, value, sub, color = 'brand-primary',
 }: { label: string; value: number | string; sub?: string; color?: string }) {
   return (
-    <div className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
-      <div className="text-sm text-gray-500">{label}</div>
-      <div className={`text-3xl font-bold mt-1 text-${color}`}>{value}</div>
-      {sub && <div className="text-xs text-gray-400 mt-1">{sub}</div>}
+    <div className="group relative overflow-hidden rounded-2xl border border-[#e7ebf1] bg-white p-5 shadow-[0_8px_28px_rgba(16,35,63,0.045)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(16,35,63,0.09)]">
+      <div className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#7b8797]">{label}</div>
+      <div className={`mt-3 text-[30px] font-extrabold tracking-[-0.04em] text-${color}`}>{value}</div>
+      {sub && <div className="mt-1 text-xs font-medium text-[#8b97a8]">{sub}</div>}
     </div>
   );
 }
@@ -40,12 +40,12 @@ export default function DashboardPage() {
   }, []);
 
   if (loading) {
-    return <div className="text-gray-500">Inapakia dashboard...</div>;
+    return <div className="text-sm font-medium text-[#778397]">Inapakia dashboard...</div>;
   }
 
   if (error) {
     return (
-      <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg p-4">
+      <div className="rounded-2xl border border-red-200 bg-red-50 p-5 text-red-700">
         <strong>Hitilafu:</strong> {error}
         <div className="text-xs mt-2">
           Hakikisha backend inafanya kazi (port 3100) na una role ya admin.
@@ -57,10 +57,10 @@ export default function DashboardPage() {
   if (!data) return null;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-7">
       {/* Alert for pending items */}
       {(data.businesses.pending > 0 || data.moderation.pending > 0) && (
-        <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-sm">
+        <div className="flex items-start gap-3 rounded-2xl border border-[#f2dfae] bg-gradient-to-r from-[#fff9e9] to-white p-4 text-sm shadow-[0_5px_20px_rgba(16,35,63,0.035)]">
           <strong className="text-yellow-800">Kuna kazi inayosubiri:</strong>
           <span className="text-yellow-700 ml-2">
             {data.businesses.pending > 0 && `${data.businesses.pending} biashara zinahitaji uthibitisho · `}
@@ -94,16 +94,16 @@ export default function DashboardPage() {
       </div>
 
       {/* Revenue by currency (Section G — never mix currencies) */}
-      <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
-        <h2 className="font-semibold mb-4">Revenue by Currency</h2>
+      <div className="rounded-2xl border border-[#e7ebf1] bg-white p-5 shadow-[0_8px_28px_rgba(16,35,63,0.045)] md:p-6">
+        <h2 className="mb-5 text-base font-bold tracking-tight text-[#10233f]">Revenue by Currency</h2>
         {data.revenueByCurrency.length === 0 ? (
           <p className="text-sm text-gray-500">Hakuna revenue bado.</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {data.revenueByCurrency.map((r) => (
-              <div key={r.currency} className="bg-gray-50 rounded-lg p-4">
+              <div key={r.currency} className="rounded-xl border border-[#e9edf2] bg-[#f7f9fb] p-4">
                 <div className="text-xs text-gray-500">{r.currency}</div>
-                <div className="text-2xl font-bold text-brand-primary mt-1">
+                <div className="mt-2 text-2xl font-extrabold tracking-tight text-[#07824f]">
                   {r.currency} {(Number(r.totalMinor) / 100).toLocaleString()}
                 </div>
                 <div className="text-xs text-gray-500 mt-1">
@@ -118,7 +118,7 @@ export default function DashboardPage() {
       {/* Country comparison */}
       <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
         <h2 className="font-semibold mb-4">Country Comparison</h2>
-        <table className="w-full text-sm">
+        <div className="overflow-x-auto"><table className="w-full min-w-[480px] text-sm">
           <thead className="text-gray-500 border-b">
             <tr>
               <th className="text-left py-2 font-medium">Country</th>
