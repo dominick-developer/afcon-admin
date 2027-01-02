@@ -52,14 +52,14 @@ export default function ChangeLogsPage() {
     }
 
     return (
-        <div className="space-y-4">
+        <div className="space-y-7 rounded-3xl bg-gradient-to-br from-slate-50 via-white to-blue-50/70 p-4 md:p-7">
             <div>
-                <h1 className="text-2xl font-bold">Change Logs</h1>
-                <p className="text-gray-500 text-sm">Approval queue (maker-checker). You cannot approve your own submission.</p>
+                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Change Logs</h1>
+                <p className="mt-2 max-w-2xl text-sm md:text-base leading-6 text-slate-500">Approval queue (maker-checker). You cannot approve your own submission.</p>
             </div>
 
             <div>
-                <select value={filter} onChange={(e) => setFilter(e.target.value)} className="border border-gray-200 rounded-lg px-3 py-2 text-sm">
+                <select value={filter} onChange={(e) => setFilter(e.target.value)} className="min-w-44 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100">
                     <option value="PENDING">Pending</option>
                     <option value="APPROVED">Approved</option>
                     <option value="REJECTED">Rejected</option>
@@ -67,29 +67,29 @@ export default function ChangeLogsPage() {
                 </select>
             </div>
 
-            {loading ? <div className="text-gray-500">Inapakia...</div>
+            {loading ? <div className="rounded-2xl bg-white p-6 font-semibold text-slate-500 shadow-sm">Inapakia...</div>
                 : error ? <div className="bg-red-50 text-red-700 p-4 rounded-lg text-sm">{error}</div>
-                    : logs.length === 0 ? <div className="text-gray-500 p-4 text-center">Hakuna logs.</div>
+                    : logs.length === 0 ? <div className="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-10 text-center font-semibold text-slate-500">Hakuna logs.</div>
                         : (
-                            <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                            <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-lg shadow-slate-200/50">
                                 <table className="w-full text-sm">
-                                    <thead className="bg-gray-50 border-b">
+                                    <thead className="border-b border-slate-200 bg-slate-50/90">
                                         <tr>
-                                            <th className="text-left p-3 font-semibold">Entity</th>
+                                            <th className="whitespace-nowrap px-4 py-4 text-left text-xs font-extrabold uppercase tracking-wider text-slate-500">Entity</th>
                                             <th className="text-left p-3 font-semibold">Change</th>
                                             <th className="text-left p-3 font-semibold">Status</th>
                                             <th className="text-left p-3 font-semibold">Submitted</th>
-                                            <th className="text-right p-3 font-semibold">Actions</th>
+                                            <th className="whitespace-nowrap px-4 py-4 text-right text-xs font-extrabold uppercase tracking-wider text-slate-500">Actions</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         {logs.map((l: any) => (
-                                            <tr key={l.id} className="border-b last:border-0">
-                                                <td className="p-3 font-medium">{l.entityType}</td>
-                                                <td className="p-3 text-gray-500">{l.changeType}</td>
-                                                <td className="p-3">{statusBadge(l.status)}</td>
-                                                <td className="p-3 text-gray-500 text-xs">{new Date(l.createdAt).toLocaleString()}</td>
-                                                <td className="p-3 text-right space-x-2 text-xs">
+                                            <tr key={l.id} className="border-b border-slate-100 transition hover:bg-blue-50/50 last:border-0">
+                                                <td className="px-4 py-4 font-bold text-slate-800">{l.entityType}</td>
+                                                <td className="px-4 py-4 text-slate-500">{l.changeType}</td>
+                                                <td className="px-4 py-4">{statusBadge(l.status)}</td>
+                                                <td className="px-4 py-4 text-xs text-slate-500">{new Date(l.createdAt).toLocaleString()}</td>
+                                                <td className="whitespace-nowrap px-4 py-4 text-right text-xs">
                                                     <button onClick={() => setViewModal(l)} className="text-blue-600 hover:underline font-semibold">View</button>
                                                     {l.status === 'PENDING' && (
                                                         <>

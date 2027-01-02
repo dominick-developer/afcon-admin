@@ -42,16 +42,16 @@ export default function BusinessesPage() {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex gap-2">
+    <div className="space-y-6">
+      <div className="flex flex-wrap gap-2 rounded-2xl border border-[#e7ebf1] bg-white p-3 shadow-[0_8px_28px_rgba(16,35,63,0.04)]">
         {['PENDING', 'VERIFIED', 'REJECTED', ''].map((s) => (
           <button
             key={s || 'all'}
             onClick={() => setStatus(s)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
+            className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
               status === s
                 ? 'bg-brand-primary text-white'
-                : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-50'
+                : 'border border-[#e2e8f0] bg-[#f8fafc] text-[#536176] hover:bg-[#eef2f7]'
             }`}
           >
             {s || 'All'}
@@ -72,33 +72,33 @@ export default function BusinessesPage() {
       )}
 
       {items.map((b) => (
-        <div key={b.id} className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
-          <div className="flex justify-between items-start">
+        <div key={b.id} className="rounded-2xl border border-[#e7ebf1] bg-white p-5 shadow-[0_8px_28px_rgba(16,35,63,0.045)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(16,35,63,0.08)]">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-semibold text-lg">{b.name}</h3>
+                <h3 className="text-lg font-bold tracking-tight text-[#172b4d]">{b.name}</h3>
                 <span className={`text-xs px-2 py-0.5 rounded-full ${STATUS_STYLE[b.status] ?? ''}`}>
                   {b.status}
                 </span>
               </div>
-              <div className="text-sm text-gray-500">
+              <div className="mt-1 text-sm text-[#718096]">
                 {b.country?.name} · {b.profile?.email ?? b.profile?.phone ?? '-'}
               </div>
               {b.profile?.description && (
-                <p className="text-sm text-gray-600 mt-2">{b.profile.description}</p>
+                <p className="mt-3 max-w-3xl text-sm leading-6 text-[#536176]">{b.profile.description}</p>
               )}
             </div>
             {b.status === 'PENDING' && (
               <div className="flex gap-2">
                 <button
                   onClick={() => verify(b.id, 'VERIFIED')}
-                  className="px-3 py-1.5 text-sm bg-green-600 text-white rounded-lg hover:bg-green-700"
+                  className="rounded-xl bg-[#07824f] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#066b41]"
                 >
                   Verify
                 </button>
                 <button
                   onClick={() => verify(b.id, 'REJECTED')}
-                  className="px-3 py-1.5 text-sm bg-red-600 text-white rounded-lg hover:bg-red-700"
+                  className="rounded-xl bg-[#c44f4f] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#a93e3e]"
                 >
                   Reject
                 </button>

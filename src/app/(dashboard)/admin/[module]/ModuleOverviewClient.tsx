@@ -55,7 +55,7 @@ export default function ModuleOverviewClient({ module }: { module: string }) {
 
     const title = MODULE_TITLES[module] ?? module;
 
-    if (loading) return <div className="text-gray-500">Inapakia {title}...</div>;
+    if (loading) return <div className="rounded-3xl bg-gradient-to-br from-slate-50 to-blue-50 p-8 text-lg font-semibold text-slate-500 shadow-sm">Inapakia {title}...</div>;
 
     if (error) {
         return (
@@ -68,10 +68,10 @@ export default function ModuleOverviewClient({ module }: { module: string }) {
     if (!data) return null;
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-7 rounded-3xl bg-gradient-to-br from-slate-50 via-white to-blue-50/70 p-4 md:p-7">
             <div>
-                <h1 className="text-2xl font-bold text-gray-900">{title}</h1>
-                <p className="text-sm text-gray-500 mt-1">
+                <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">{title}</h1>
+                <p className="mt-2 text-sm leading-6 text-slate-500 md:text-base">
                     Read-only overview · data inasomwa kutoka backend
                 </p>
             </div>
@@ -80,9 +80,9 @@ export default function ModuleOverviewClient({ module }: { module: string }) {
                 {data.stats.map((s, i) => (
                     <div
                         key={i}
-                        className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm"
+                        className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-md shadow-slate-200/40 transition duration-200 hover:-translate-y-1 hover:shadow-xl"
                     >
-                        <div className="text-xs text-gray-500">{s.label}</div>
+                        <div className="text-xs font-bold uppercase tracking-wider text-slate-500">{s.label}</div>
                         <div
                             className={`text-2xl font-bold mt-1 ${COLOR_MAP[s.color ?? 'primary']}`}
                         >
@@ -92,14 +92,14 @@ export default function ModuleOverviewClient({ module }: { module: string }) {
                 ))}
             </div>
 
-            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+            <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-lg shadow-slate-200/50">
                 <table className="w-full text-sm">
-                    <thead className="bg-gray-50 border-b">
+                    <thead className="border-b border-slate-200 bg-slate-50/90">
                         <tr>
                             {data.columns.map((c) => (
                                 <th
                                     key={c}
-                                    className="text-left px-4 py-3 font-medium text-gray-600"
+                                    className="whitespace-nowrap px-5 py-4 text-left text-xs font-extrabold uppercase tracking-wider text-slate-500"
                                 >
                                     {c}
                                 </th>
@@ -118,9 +118,9 @@ export default function ModuleOverviewClient({ module }: { module: string }) {
                             </tr>
                         )}
                         {data.items.map((row) => (
-                            <tr key={row.id} className="border-b last:border-0 hover:bg-gray-50">
+                            <tr key={row.id} className="border-b border-slate-100 transition hover:bg-blue-50/50 last:border-0">
                                 {row.values.map((v, i) => (
-                                    <td key={i} className="px-4 py-3 text-gray-700">
+                                    <td key={i} className="px-5 py-4 text-sm font-medium text-slate-700">
                                         {v}
                                     </td>
                                 ))}
@@ -131,7 +131,7 @@ export default function ModuleOverviewClient({ module }: { module: string }) {
             </div>
 
             {data.items.length > 0 && (
-                <div className="text-xs text-gray-400 text-center">
+                <div className="text-center text-xs font-semibold text-slate-400">
                     Showing {data.items.length} most recent items
                 </div>
             )}

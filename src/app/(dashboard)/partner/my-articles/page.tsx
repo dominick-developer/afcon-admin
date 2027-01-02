@@ -35,24 +35,24 @@ export default function MyArticlesPage() {
     }
 
     return (
-        <div className="space-y-4">
+        <div className="min-h-full space-y-6 rounded-[28px] bg-gradient-to-br from-slate-50 via-white to-orange-50/60 p-4 sm:p-6">
             <div className="flex justify-between items-center">
                 <div>
-                    <h1 className="text-2xl font-bold">My Articles</h1>
-                    <p className="text-gray-500 text-sm">
+                    <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">My Articles</h1>
+                    <p className="mt-2 max-w-2xl text-base leading-7 text-slate-500">
                         Articles you have submitted. Pending ones require admin review.
                     </p>
                 </div>
                 <Link
                     href="/partner/submit"
-                    className="bg-brand-primary text-white px-4 py-2 rounded-lg text-sm font-semibold"
+                    className="rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-5 py-3 text-base font-bold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-0.5 hover:shadow-xl"
                 >
                     + Submit Article
                 </Link>
             </div>
 
             {loading ? (
-                <div className="text-gray-500">Inapakia...</div>
+                <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-base font-medium text-slate-500 shadow-sm">Inapakia...</div>
             ) : error ? (
                 <div className="bg-red-50 text-red-700 p-4 rounded-lg text-sm">{error}</div>
             ) : articles.length === 0 ? (
@@ -67,9 +67,9 @@ export default function MyArticlesPage() {
                     </Link>
                 </div>
             ) : (
-                <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-                    <table className="w-full text-sm">
-                        <thead className="bg-gray-50 border-b">
+                <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-[0_16px_45px_rgba(15,23,42,0.07)]">
+                    <table className="w-full min-w-[760px] text-sm">
+                        <thead className="border-b border-slate-200 bg-slate-50/90 text-slate-600">
                             <tr>
                                 <th className="text-left p-3 font-semibold">Title</th>
                                 <th className="text-left p-3 font-semibold">Category</th>
@@ -80,7 +80,7 @@ export default function MyArticlesPage() {
                         </thead>
                         <tbody>
                             {articles.map((a: any) => (
-                                <tr key={a.id} className="border-b last:border-0">
+                                <tr key={a.id} className="border-b border-slate-100 transition-colors hover:bg-orange-50/40 last:border-0">
                                     <td className="p-3 font-medium max-w-xs truncate">{a.title}</td>
                                     <td className="p-3 text-gray-500 text-xs">{a.category ?? '—'}</td>
                                     <td className="p-3">{statusBadge(a.status)}</td>

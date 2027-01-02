@@ -70,10 +70,10 @@ export default function TeamRepsPage() {
     }
 
     return (
-        <div className="space-y-4">
+        <div className="space-y-7 rounded-3xl bg-gradient-to-br from-slate-50 via-white to-blue-50/70 p-4 md:p-7">
             <div>
-                <h1 className="text-2xl font-bold">Team Representatives</h1>
-                <p className="text-gray-500 text-sm">
+                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Team Representatives</h1>
+                <p className="mt-2 max-w-2xl text-sm md:text-base leading-6 text-slate-500">
                     Applications for team ownership + staff invitations. Approve → user becomes active rep.
                 </p>
             </div>
@@ -82,7 +82,7 @@ export default function TeamRepsPage() {
                 <select
                     value={filter}
                     onChange={(e) => setFilter(e.target.value)}
-                    className="border border-gray-200 rounded-lg px-3 py-2 text-sm"
+                    className="min-w-44 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
                 >
                     <option value="pending">Pending</option>
                     <option value="active">Active</option>
@@ -94,43 +94,43 @@ export default function TeamRepsPage() {
             </div>
 
             {loading ? (
-                <div className="text-gray-500">Inapakia...</div>
+                <div className="rounded-2xl bg-white p-6 font-semibold text-slate-500 shadow-sm">Inapakia...</div>
             ) : error ? (
                 <div className="bg-red-50 text-red-700 p-4 rounded-lg text-sm">{error}</div>
             ) : items.length === 0 ? (
-                <div className="text-gray-500 p-4 text-center">Hakuna applications.</div>
+                <div className="rounded-2xl border border-dashed border-slate-300 bg-white/80 p-10 text-center font-semibold text-slate-500">Hakuna applications.</div>
             ) : (
-                <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-lg shadow-slate-200/50">
                     <table className="w-full text-sm">
-                        <thead className="bg-gray-50 border-b">
+                        <thead className="border-b border-slate-200 bg-slate-50/90">
                             <tr>
-                                <th className="text-left p-3 font-semibold">Team</th>
+                                <th className="whitespace-nowrap px-4 py-4 text-left text-xs font-extrabold uppercase tracking-wider text-slate-500">Team</th>
                                 <th className="text-left p-3 font-semibold">User</th>
                                 <th className="text-left p-3 font-semibold">Role</th>
                                 <th className="text-left p-3 font-semibold">Status</th>
                                 <th className="text-left p-3 font-semibold">Submitted</th>
-                                <th className="text-right p-3 font-semibold">Actions</th>
+                                <th className="whitespace-nowrap px-4 py-4 text-right text-xs font-extrabold uppercase tracking-wider text-slate-500">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
                             {items.map((r: any) => (
-                                <tr key={r.id} className="border-b last:border-0">
-                                    <td className="p-3 font-medium">
+                                <tr key={r.id} className="border-b border-slate-100 transition hover:bg-blue-50/50 last:border-0">
+                                    <td className="px-4 py-4 font-bold text-slate-800">
                                         {r.team?.name ?? '—'}
                                         {r.team?.code && (
                                             <span className="text-gray-400 text-xs ml-1">({r.team.code})</span>
                                         )}
                                     </td>
-                                    <td className="p-3">
+                                    <td className="px-4 py-4">
                                         <div className="text-sm">{r.user?.profile?.fullName || '—'}</div>
                                         <div className="text-xs text-gray-500">{r.user?.email ?? r.user?.phone ?? '—'}</div>
                                     </td>
                                     <td className="p-3">{roleBadge(r.role)}</td>
                                     <td className="p-3">{statusBadge(r.status)}</td>
-                                    <td className="p-3 text-gray-500 text-xs">
+                                    <td className="px-4 py-4 text-xs text-slate-500">
                                         {new Date(r.createdAt).toLocaleString()}
                                     </td>
-                                    <td className="p-3 text-right space-x-2 text-xs">
+                                    <td className="whitespace-nowrap px-4 py-4 text-right text-xs">
                                         {r.status === 'pending' && (
                                             <>
                                                 <button

@@ -88,17 +88,17 @@ export default function SubmitArticlePage() {
     }
 
     return (
-        <div className="max-w-3xl mx-auto space-y-4">
+        <div className="mx-auto max-w-4xl space-y-6 rounded-[28px] bg-gradient-to-br from-slate-50 via-white to-orange-50/70 p-4 sm:p-7">
             <div>
-                <h1 className="text-2xl font-bold">Submit Article</h1>
-                <p className="text-gray-500 text-sm">
+                <div className="mb-5 flex items-center gap-4 rounded-3xl bg-gradient-to-r from-slate-950 via-slate-800 to-orange-600 p-6 text-white shadow-xl"><div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-3xl">✍️</div><div><h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Submit an Article</h1><p className="mt-1 text-sm leading-6 text-white/75">Share your newsroom story with the MAVO Africa community.</p></div></div>
+                <p className="mb-5 text-base leading-7 text-slate-500">
                     Submit a news article. MAVO admin will review before publishing.
                 </p>
             </div>
 
-            <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
+            <div className="space-y-5 rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_18px_55px_rgba(15,23,42,0.08)] sm:p-8">
                 <div>
-                    <label className="text-xs font-semibold text-gray-600 block mb-1">
+                    <label className="mb-2 block text-sm font-bold text-slate-700">
                         Title *
                     </label>
                     <input
@@ -106,12 +106,12 @@ export default function SubmitArticlePage() {
                         value={form.title}
                         onChange={(e) => setForm({ ...form, title: e.target.value })}
                         placeholder="Headline ya habari..."
-                        className="w-full border rounded-lg px-3 py-2 text-sm"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-base outline-none transition placeholder:text-slate-400 focus:border-orange-400 focus:bg-white focus:ring-4 focus:ring-orange-100"
                     />
                 </div>
 
                 <div>
-                    <label className="text-xs font-semibold text-gray-600 block mb-1">
+                    <label className="mb-2 block text-sm font-bold text-slate-700">
                         Summary (optional)
                     </label>
                     <textarea
@@ -119,12 +119,12 @@ export default function SubmitArticlePage() {
                         onChange={(e) => setForm({ ...form, summary: e.target.value })}
                         rows={2}
                         placeholder="Muhtasari mfupi (1-2 sentences)..."
-                        className="w-full border rounded-lg px-3 py-2 text-sm"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-base outline-none transition placeholder:text-slate-400 focus:border-orange-400 focus:bg-white focus:ring-4 focus:ring-orange-100"
                     />
                 </div>
 
                 <div>
-                    <label className="text-xs font-semibold text-gray-600 block mb-1">
+                    <label className="mb-2 block text-sm font-bold text-slate-700">
                         Body *
                     </label>
                     <textarea
@@ -132,19 +132,19 @@ export default function SubmitArticlePage() {
                         onChange={(e) => setForm({ ...form, body: e.target.value })}
                         rows={10}
                         placeholder="Andika habari kamili hapa..."
-                        className="w-full border rounded-lg px-3 py-2 text-sm"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-base outline-none transition placeholder:text-slate-400 focus:border-orange-400 focus:bg-white focus:ring-4 focus:ring-orange-100"
                     />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                     <div>
-                        <label className="text-xs font-semibold text-gray-600 block mb-1">
+                        <label className="mb-2 block text-sm font-bold text-slate-700">
                             Category
                         </label>
                         <select
                             value={form.category}
                             onChange={(e) => setForm({ ...form, category: e.target.value })}
-                            className="w-full border rounded-lg px-3 py-2 text-sm"
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-base outline-none transition placeholder:text-slate-400 focus:border-orange-400 focus:bg-white focus:ring-4 focus:ring-orange-100"
                         >
                             <option value="football">Football</option>
                             <option value="community">Community</option>
@@ -154,7 +154,7 @@ export default function SubmitArticlePage() {
                         </select>
                     </div>
                     <div>
-                        <label className="text-xs font-semibold text-gray-600 block mb-1">
+                        <label className="mb-2 block text-sm font-bold text-slate-700">
                             Tags (comma-separated)
                         </label>
                         <input
@@ -162,13 +162,13 @@ export default function SubmitArticlePage() {
                             value={form.tags}
                             onChange={(e) => setForm({ ...form, tags: e.target.value })}
                             placeholder="football, afcon, tanzania"
-                            className="w-full border rounded-lg px-3 py-2 text-sm"
+                            className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-base outline-none transition placeholder:text-slate-400 focus:border-orange-400 focus:bg-white focus:ring-4 focus:ring-orange-100"
                         />
                     </div>
                 </div>
 
                 <div>
-                    <label className="text-xs font-semibold text-gray-600 block mb-1">
+                    <label className="mb-2 block text-sm font-bold text-slate-700">
                         Cover Image URL (optional)
                     </label>
                     <input
@@ -176,12 +176,12 @@ export default function SubmitArticlePage() {
                         value={form.coverUrl}
                         onChange={(e) => setForm({ ...form, coverUrl: e.target.value })}
                         placeholder="https://..."
-                        className="w-full border rounded-lg px-3 py-2 text-sm"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-base outline-none transition placeholder:text-slate-400 focus:border-orange-400 focus:bg-white focus:ring-4 focus:ring-orange-100"
                     />
                 </div>
 
                 <div>
-                    <label className="text-xs font-semibold text-gray-600 block mb-1">
+                    <label className="mb-2 block text-sm font-bold text-slate-700">
                         Original Source URL (optional)
                     </label>
                     <input
@@ -189,7 +189,7 @@ export default function SubmitArticlePage() {
                         value={form.sourceUrl}
                         onChange={(e) => setForm({ ...form, sourceUrl: e.target.value })}
                         placeholder="https://your-publication.com/article..."
-                        className="w-full border rounded-lg px-3 py-2 text-sm"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-base outline-none transition placeholder:text-slate-400 focus:border-orange-400 focus:bg-white focus:ring-4 focus:ring-orange-100"
                     />
                     <p className="text-xs text-gray-400 mt-1">
                         Link to your original article — we attribute and link back.
@@ -212,7 +212,7 @@ export default function SubmitArticlePage() {
                     <button
                         onClick={submit}
                         disabled={loading}
-                        className="px-6 py-2 bg-brand-primary text-white rounded-lg text-sm font-semibold disabled:opacity-50"
+                        className="rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-6 py-3 text-base font-extrabold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-0.5 disabled:opacity-50"
                     >
                         {loading ? 'Inatuma...' : 'Submit for Review'}
                     </button>

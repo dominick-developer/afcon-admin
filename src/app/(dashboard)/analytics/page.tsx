@@ -26,7 +26,7 @@ function StatCard({ label, value, sub, color }: {
     label: string; value: number | string; sub?: string; color?: string;
 }) {
     return (
-        <div className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+        <div className="rounded-2xl border border-[#e7ebf1] bg-white p-5 shadow-[0_8px_28px_rgba(16,35,63,0.045)] transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(16,35,63,0.08)]">
             <div className="text-sm text-gray-500">{label}</div>
             <div className={`text-3xl font-bold mt-1 ${color ?? 'text-brand-primary'}`}>{value}</div>
             {sub && <div className="text-xs text-gray-400 mt-1">{sub}</div>}
@@ -36,7 +36,7 @@ function StatCard({ label, value, sub, color }: {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
     return (
-        <div className="bg-white rounded-xl border border-gray-200 p-5">
+        <div className="rounded-2xl border border-[#e7ebf1] bg-white p-5 shadow-[0_8px_28px_rgba(16,35,63,0.04)]">
             <h2 className="text-sm font-bold text-gray-800 mb-3">{title}</h2>
             {children}
         </div>
@@ -86,14 +86,14 @@ export default function AnalyticsPage() {
     return (
         <div className="space-y-6">
             <div>
-                <h1 className="text-2xl font-bold">Analytics</h1>
-                <p className="text-gray-500 text-sm">
+                <h1 className="text-2xl font-extrabold tracking-tight text-[#172b4d]">Analytics</h1>
+                <p className="mt-1 text-sm leading-6 text-[#718096]">
                     MAVO FAN — users, engagement, data quality, and content metrics.
                 </p>
             </div>
 
             {/* ── KPI Cards ── */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 <StatCard
                     label="Fans (Total)"
                     value={data.users.totalFans}
@@ -137,13 +137,13 @@ export default function AnalyticsPage() {
                         ))}
                     </div>
                 </div>
-                <div className="flex items-end gap-1 h-32">
+                <div className="flex h-40 items-end gap-1 rounded-xl bg-[#f7f9fc] px-3 pt-4">
                     {growth.map((d) => {
                         const height = (d.count / maxGrowth) * 100;
                         return (
                             <div
                                 key={d.date}
-                                className="flex-1 bg-brand-primary rounded-t hover:bg-brand-primary/70 transition"
+                                className="flex-1 rounded-t-md bg-brand-primary transition hover:opacity-75"
                                 style={{ height: `${Math.max(height, 2)}%` }}
                                 title={`${d.date}: ${d.count} new users`}
                             />
@@ -161,7 +161,7 @@ export default function AnalyticsPage() {
                 {topTeams.length === 0 ? (
                     <div className="text-gray-500 text-sm">Hakuna teams.</div>
                 ) : (
-                    <div className="space-y-2">
+                    <div className="space-y-4">
                         {topTeams.map((t: any, i: number) => {
                             const followers = t._count?.followers ?? 0;
                             const pct = (followers / maxFollowers) * 100;
@@ -176,7 +176,7 @@ export default function AnalyticsPage() {
                                             <div className="text-sm font-semibold">{t.name}</div>
                                             <div className="text-xs text-gray-500">{followers} followers</div>
                                         </div>
-                                        <div className="h-1.5 bg-gray-100 rounded overflow-hidden">
+                                        <div className="h-2 overflow-hidden rounded-full bg-[#edf1f6]">
                                             <div
                                                 className="h-full bg-brand-primary rounded"
                                                 style={{ width: `${pct}%` }}
@@ -191,7 +191,7 @@ export default function AnalyticsPage() {
             </Section>
 
             {/* ── Engagement ── */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
                 <Section title="Engagement">
                     <div className="grid grid-cols-2 gap-3">
                         <div>

@@ -43,34 +43,34 @@ export default function DataSourcesPage() {
     }
 
     return (
-        <div className="space-y-4">
+        <div className="space-y-7 rounded-3xl bg-gradient-to-br from-slate-50 via-white to-blue-50/70 p-4 md:p-7">
             <div className="flex justify-between items-center">
-                <h1 className="text-2xl font-bold">Data Sources</h1>
-                <button onClick={() => openEdit(null)} className="bg-brand-primary text-white px-4 py-2 rounded-lg text-sm font-semibold">+ New Source</button>
+                <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">Data Sources</h1>
+                <button onClick={() => openEdit(null)} className="rounded-xl bg-gradient-to-r from-blue-700 to-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-200 transition hover:-translate-y-0.5 hover:shadow-xl">+ New Source</button>
             </div>
 
-            {loading ? <div className="text-gray-500">Inapakia...</div>
+            {loading ? <div className="rounded-2xl bg-white p-6 font-semibold text-slate-500 shadow-sm">Inapakia...</div>
                 : error ? <div className="bg-red-50 text-red-700 p-4 rounded-lg text-sm">{error}</div>
                     : (
-                        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                        <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-lg shadow-slate-200/50">
                             <table className="w-full text-sm">
-                                <thead className="bg-gray-50 border-b">
+                                <thead className="border-b border-slate-200 bg-slate-50/90">
                                     <tr>
-                                        <th className="text-left p-3 font-semibold">Name</th>
+                                        <th className="whitespace-nowrap px-4 py-4 text-left text-xs font-extrabold uppercase tracking-wider text-slate-500">Name</th>
                                         <th className="text-left p-3 font-semibold">Type</th>
                                         <th className="text-left p-3 font-semibold">URL</th>
                                         <th className="text-left p-3 font-semibold">Active</th>
-                                        <th className="text-right p-3 font-semibold">Actions</th>
+                                        <th className="whitespace-nowrap px-4 py-4 text-right text-xs font-extrabold uppercase tracking-wider text-slate-500">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {sources.map((s: any) => (
-                                        <tr key={s.id} className="border-b last:border-0">
-                                            <td className="p-3 font-medium">{s.name}</td>
-                                            <td className="p-3 text-gray-500 text-xs">{s.sourceType}</td>
-                                            <td className="p-3 text-gray-500 text-xs truncate max-w-xs">{s.url ?? '—'}</td>
-                                            <td className="p-3">{s.isActive ? '✅' : '—'}</td>
-                                            <td className="p-3 text-right">
+                                        <tr key={s.id} className="border-b border-slate-100 transition hover:bg-blue-50/50 last:border-0">
+                                            <td className="px-4 py-4 font-bold text-slate-800">{s.name}</td>
+                                            <td className="px-4 py-4 text-xs text-slate-500">{s.sourceType}</td>
+                                            <td className="max-w-xs truncate px-4 py-4 text-xs text-slate-500">{s.url ?? '—'}</td>
+                                            <td className="px-4 py-4">{s.isActive ? '✅' : '—'}</td>
+                                            <td className="whitespace-nowrap px-4 py-4 text-right">
                                                 <button onClick={() => openEdit(s)} className="text-blue-600 hover:underline text-xs font-semibold">Edit</button>
                                             </td>
                                         </tr>

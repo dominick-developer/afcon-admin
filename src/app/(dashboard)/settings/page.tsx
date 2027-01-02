@@ -19,13 +19,13 @@ export default function SettingsPage() {
   useEffect(() => { load(); }, []);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       {error && (
         <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg p-3 text-sm">{error}</div>
       )}
 
-      <div className="bg-white rounded-xl border border-gray-200 p-6">
-        <h2 className="font-semibold mb-4">System Settings</h2>
+      <div className="overflow-hidden rounded-2xl border border-[#e7ebf1] bg-white shadow-[0_8px_28px_rgba(16,35,63,0.045)]">
+        <div className="border-b border-[#edf1f6] bg-[#f8fafc] px-6 py-5"><h2 className="text-base font-extrabold tracking-tight text-[#172b4d]">System Settings</h2><p className="mt-1 text-xs text-[#718096]">Configuration values currently provided by the platform backend.</p></div><div className="p-6">
         {loading && <div className="text-gray-500">Inapakia...</div>}
         {!loading && settings.length === 0 && (
           <p className="text-sm text-gray-500">
@@ -33,14 +33,14 @@ export default function SettingsPage() {
           </p>
         )}
         {settings.map((s) => (
-          <div key={s.id} className="border-b last:border-0 py-3">
-            <div className="font-mono text-sm font-medium">{s.settingKey}</div>
-            <pre className="text-xs text-gray-600 mt-1 bg-gray-50 rounded p-2 overflow-auto">
+          <div key={s.id} className="border-b border-[#edf1f6] py-4 last:border-0">
+            <div className="font-mono text-xs font-bold tracking-wide text-[#315b86]">{s.settingKey}</div>
+            <pre className="mt-2 overflow-auto rounded-xl border border-[#e8edf4] bg-[#f8fafc] p-3 text-xs leading-5 text-[#536176]">
               {JSON.stringify(s.settingValue, null, 2)}
             </pre>
           </div>
         ))}
-      </div>
+      </div></div>
     </div>
   );
 }

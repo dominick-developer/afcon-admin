@@ -5,11 +5,11 @@ module.exports = {
     extend: {
       colors: {
         brand: {
-          primary: '#006B3F',
-          dark: '#004D2C',
-          accent: '#FFD100',
-          danger: '#C62828',
-          warning: '#F57C00',
+          primary: '#07824F',
+          dark: '#10233F',
+          accent: '#E8B949',
+          danger: '#C44F4F',
+          warning: '#D98A28',
         },
       },
     },
