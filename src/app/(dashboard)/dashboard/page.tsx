@@ -18,10 +18,19 @@ interface DashboardData {
 function StatCard({
   label, value, sub, color = 'brand-primary',
 }: { label: string; value: number | string; sub?: string; color?: string }) {
+  const valueColorClasses: Record<string, string> = {
+    'brand-primary': 'text-[#07824f]',
+    'brand-dark': 'text-[#10233f]',
+    'brand-accent': 'text-[#b88922]',
+    'brand-danger': 'text-[#c44f4f]',
+    'brand-warning': 'text-[#d98a28]',
+  };
+  const valueColorClass = valueColorClasses[color] ?? 'text-[#10233f]';
+
   return (
     <div className="group relative overflow-hidden rounded-2xl border border-[#e7ebf1] bg-white p-5 shadow-[0_8px_28px_rgba(16,35,63,0.045)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(16,35,63,0.09)]">
       <div className="text-[11px] font-semibold uppercase tracking-[0.09em] text-[#7b8797]">{label}</div>
-      <div className={`mt-3 text-[30px] font-extrabold tracking-[-0.04em] text-${color}`}>{value}</div>
+      <div className={`mt-3 text-[30px] font-extrabold tracking-[-0.04em] ${valueColorClass}`}>{value}</div>
       {sub && <div className="mt-1 text-xs font-medium text-[#8b97a8]">{sub}</div>}
     </div>
   );
